@@ -1,0 +1,119 @@
+.main-footer {
+    background: #0b0c1b;
+    color: #fff;
+    padding: 70px 20px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+
+/* Logo */
+
+.logo-container {
+    margin-bottom: 45px;
+}
+
+.logo-main {
+    display: block;
+    font-size: 48px;
+    font-weight: bold;
+    letter-spacing: 20px;
+}
+
+.logo-sub {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    letter-spacing: 6px;
+    color: #bcbcbc;
+}
+
+
+/* Navigation */
+
+.home-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    margin: 0 0 35px;
+    padding: 0;
+}
+
+.home-section li {
+    list-style: none;
+}
+
+.home-section li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.home-section li a:hover {
+    color: #ff003c;
+}
+
+
+/* Subscribe Form */
+
+.subscriber-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    background: #ececec;
+    width: 360px;
+    height: 55px;
+    padding: 0 18px;
+    border-radius: 8px 0 0 8px;
+    position: relative;
+}
+
+.input-wrapper i {
+    font-size: 18px;
+    color: #666;
+    margin-right: 12px;
+}
+
+.input-wrapper input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 16px;
+}
+
+.subscribe-btn {
+    height: 55px;
+    padding: 0 28px;
+    border: none;
+    background: #ff003c;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 0 8px 8px 0;
+    transition: 0.3s;
+}
+
+.subscribe-btn:hover {
+    background: #d90032;
+}
+
+
+/* Copyright */
+
+.copyright {
+    color: #d5d5d5;
+    font-size: 15px;
+}

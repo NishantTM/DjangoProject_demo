@@ -1,0 +1,48 @@
+{% load static %}
+<!doctype html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}" />
+    <link rel="stylesheet" href="{% static 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css' %}" />
+</head>
+
+<body>
+
+    <footer class="main-footer">
+        <div class="logo-container">
+            <span class="logo-main">SWIFTWAVE</span>
+            <span class="logo-sub">ELEGANCE IN MOTION</span>
+        </div>
+
+        <ul class="home-section">
+            <li><a href=""> Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Info</a></li>
+            <li><a href="#">Sea Shuttle</a></li>
+            <li><a href="#">Yacht Cruise</a></li>
+            <li><a href="#">Destinations</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+
+        <form class="subscriber-form">
+            <div class="input-wrapper">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" name="email" id="email" placeholder="Email Address" required />
+            </div>
+
+            <!-- <button type="submit" class="subscribe-btn">SUBSCRIBE</button> -->
+            <button type="submit" class="subscribe-btn">SUBSCRIBE</button>
+        </form>
+
+        <span>Copyright © 2026 All rights reserved - Sea Shuttle Services</span>
+    </footer>
+
+
+</body>
+
+</html>

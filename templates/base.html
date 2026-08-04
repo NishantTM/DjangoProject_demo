@@ -1,0 +1,17 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seashuttle Django project</title>
+    <link rel="stylesheet" href="{% static 'css/home_page.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/contactsec.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/seashuttlepage.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}" />
+  </head>
+
+  <body>
+    {% block main_content %} {% include 'headerpage.html' %}{% endblock %}
+  </body>
+</html>

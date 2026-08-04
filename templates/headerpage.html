@@ -1,0 +1,27 @@
+{% load static %}
+<header class="header-site">
+    <div class="left-headersection">
+        <nav class="parent-leftheader">
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'info' %}">Info</a></li>
+                <li><a href="{% url 'sea' %}">SEA HUTTLE</a></li>
+            </ul>
+
+        </nav>
+    </div>
+    <div class="swiftware-section">
+        <img src="{% static 'images/swiftware.webp'%}" alt="Swiftware Elegation">
+    </div>
+    <div class="right-headersection">
+        <nav class="parent-rightheadersection">
+            <ul>
+                <li><a href="{% url 'yacht' %}">Yacht Cruise</a></li>
+                <li><a href="{% url 'destination' %}">Destinations</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+</header>
