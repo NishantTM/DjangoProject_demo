@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Staff</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+        
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+        }
+        
+        h2 {
+            text-align: center;
+        }
+        
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #0056b3;
+        }
+        
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Edit Staff</h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input type="text" name="name" value="{{ staff.name }}" required>
+
+            <input type="number" name="age" value="{{ staff.age }}" required>
+
+            <input type="email" name="email" value="{{ staff.email }}" required>
+
+            <input type="text" name="phone" value="{{ staff.phone }}" required>
+
+            <textarea name="address" required>{{ staff.address }}</textarea>
+
+            <button type="submit">Update Staff</button>
+
+        </form>
+
+        <a href="{% url 'home' %}">Back</a>
+
+    </div>
+
+</body>
+
+</html>

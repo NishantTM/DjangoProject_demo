@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Cashier</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+        
+        .container {
+            width: 450px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+        }
+        
+        h2 {
+            text-align: center;
+        }
+        
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        
+        button:hover {
+            background: #218838;
+        }
+        
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Add Cashier</h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input type="text" name="name" placeholder="Name" required>
+
+            <input type="number" name="age" placeholder="Age" required>
+
+            <input type="number" name="salary" placeholder="Salary" required>
+
+            <input type="text" name="phone" placeholder="Phone Number" required>
+
+            <textarea name="address" placeholder="Address"></textarea>
+
+            <button type="submit">Save Cashier</button>
+
+        </form>
+
+        <a href="{% url 'cash_page' %}" class="back">Back</a>
+
+    </div>
+
+</body>
+
+</html>

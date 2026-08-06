@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,87 +11,114 @@
             background-color: #f4f4f4;
             margin: 30px;
         }
-        
+
         h2 {
             text-align: center;
         }
-        
+
+        .add-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 15px;
+            background: green;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
             background: white;
         }
-        
-        table,
-        th,
-        td {
+
+        table, th, td {
             border: 1px solid #ddd;
         }
-        
+
         th {
             background: #007bff;
             color: white;
             padding: 12px;
         }
-        
+
         td {
             padding: 10px;
             text-align: center;
         }
-        
+
         tr:nth-child(even) {
             background: #f2f2f2;
         }
-        
+
         tr:hover {
             background: #ddd;
+        }
+
+        .edit-btn {
+            background: orange;
+            color: white;
+            padding: 6px 10px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-right: 5px;
+        }
+
+        .delete-btn {
+            background: red;
+            color: white;
+            padding: 6px 10px;
+            text-decoration: none;
+            border-radius: 4px;
         }
     </style>
 </head>
 
 <body>
 
-    <h2>Staff Details</h2>
+<a href="{% url 'staff_create' %}" class="add-btn">Add Staff</a>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Age</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Address</th>
-            </tr>
-        </thead>
+<h2>Staff Details</h2>
 
-        <tbody>
-            {% for staff in staffs %}
-            <tr>
-                <td>{{ staff.id }}</td>
-                <td>{{ staff.name }}</td>
-                <td>{{ staff.age }}</td>
-                <td>{{ staff.email }}</td>
-                <td>{{ staff.phone }}</td>
-                <td>{{ staff.address }}</td>
-            </tr>
-            {% empty %}
-            <tr>
-                <td colspan="6">No staff records found.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Action</th>
+        </tr>
+    </thead>
 
+    <tbody>
+        {% for staff in staffs %}
+        <tr>
+            <td>{{ staff.id }}</td>
+            <td>{{ staff.name }}</td>
+            <td>{{ staff.age }}</td>
+            <td>{{ staff.email }}</td>
+            <td>{{ staff.phone }}</td>
+            <td>{{ staff.address }}</td>
 
+            <td>
+                <a href="{% url 'staff_update' staff.id%}" class="edit-btn">Edit</a>
 
+                <a href="{% url 'staff_delete' staff.id %}">
+                   Delete
+                </a>
+            </td>
+        </tr>
 
-
+        {% empty %}
+        <tr>
+            <td colspan="7">No staff records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
 
 </body>
-
-</html>
-
-</body>
-
 </html>

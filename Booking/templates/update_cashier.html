@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Update Cashier</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+        
+        .container {
+            width: 450px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+        }
+        
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Update Cashier</h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input type="text" name="name" value="{{ cashier.name }}">
+
+            <input type="number" name="age" value="{{ cashier.age }}">
+
+            <input type="number" name="salary" value="{{ cashier.salary }}">
+
+            <input type="text" name="phone" value="{{ cashier.phone }}">
+
+            <textarea name="address">{{ cashier.address }}</textarea>
+
+            <button type="submit">Update Cashier</button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer List</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #dbeafe, #f8fafc);
+            min-height: 100vh;
+            padding: 50px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #2563eb;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+        }
+        
+        .table-container {
+            padding: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background: #1d4ed8;
+            color: white;
+        }
+        
+        th {
+            padding: 16px;
+            text-align: left;
+            font-size: 18px;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+        
+        tbody tr:hover {
+            background: #dbeafe;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        
+        td:first-child {
+            font-weight: bold;
+            color: #2563eb;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            background: #f5f5f5;
+        }
+        
+        @media (max-width:768px) {
+            body {
+                padding: 20px;
+            }
+            table,
+            thead,
+            tbody,
+            th,
+            td,
+            tr {
+                display: block;
+            }
+            thead {
+                display: none;
+            }
+            tr {
+                margin-bottom: 20px;
+                border: 1px solid #ddd;
+                border-radius: 10px;
+                padding: 10px;
+                background: white;
+            }
+            td {
+                border: none;
+                position: relative;
+                padding-left: 45%;
+                margin-bottom: 10px;
+            }
+            td:before {
+                position: absolute;
+                left: 15px;
+                font-weight: bold;
+            }
+            td:nth-child(1):before {
+                content: "Name";
+            }
+            td:nth-child(2):before {
+                content: "Address";
+            }
+            td:nth-child(3):before {
+                content: "Phone";
+            }
+            td:nth-child(4):before {
+                content: "Age";
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>Customer Management System</h1>
+            <p>Customer Information Dashboard</p>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Address</th>
+                        <th>Phone</th>
+                        <th>Age</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for customer in customers %}
+
+                    <tr>
+                        <td>{{ customer.name }}</td>
+                        <td>{{ customer.address }}</td>
+                        <td>{{ customer.phone }}</td>
+                        <td>{{ customer.age }}</td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4" style="text-align:center; color:red;">
+                            No customer records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="footer">
+            © 2026 Customer Management System | Django CRUD
+        </div>
+
+    </div>
+
+</body>
+
+</html>

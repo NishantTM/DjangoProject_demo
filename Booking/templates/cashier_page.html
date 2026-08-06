@@ -47,18 +47,36 @@
         tr:hover {
             background: #ddd;
         }
+        
+        .btn {
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            color: white;
+            margin: 0 3px;
+        }
+        
+        .edit {
+            background: #28a745;
+        }
+        
+        .delete {
+            background: #dc3545;
+        }
     </style>
-
 </head>
 
 <body>
+
+
+    <a href="{% url 'create_cashier' %}" class="btn-add">Add</a>
+
 
     <h2>Cashier Details</h2>
 
     <table>
 
         <thead>
-
             <tr>
                 <th>ID</th>
                 <th>Name</th>
@@ -66,15 +84,14 @@
                 <th>Salary</th>
                 <th>Phone</th>
                 <th>Address</th>
+                <th>Action</th>
             </tr>
-
         </thead>
 
         <tbody>
 
             {% for cashier in cashiers %}
             <tr>
-
                 <td>{{ cashier.id }}</td>
                 <td>{{ cashier.name }}</td>
                 <td>{{ cashier.age }}</td>
@@ -82,12 +99,16 @@
                 <td>{{ cashier.phone }}</td>
                 <td>{{ cashier.address }}</td>
 
+                <td>
+                    <a href="{% url 'cashier_update' cashier.id %}" class="btn edit">Edit</a>
+                    <a href="{% url 'cashier_del' cashier.id %}" class="btn delete">Delete</a>
+                </td>
             </tr>
 
             {% empty %}
 
             <tr>
-                <td colspan="6">No Cashier Found</td>
+                <td colspan="7">No Cashier Found</td>
             </tr>
 
             {% endfor %}
