@@ -6,7 +6,7 @@ urlpatterns = [
     
     path("cashier", views.cash_page, name="cash_page"),
     
-    path("customer", views.customer_page, name="customer_page"),
+    path("customer", views.customer_page, name="customer_page"),    
     path("add/", views.staff_create, name="staff_create"),
     path("staff/edit/<int:id>/", views.staff_update, name="staff_update"),
     path("staff/delete/<int:id>/", views.staff_delete, name="staff_delete"),

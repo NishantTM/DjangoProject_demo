@@ -6,8 +6,8 @@ from.models import Customer
 # Create your views here.
 
 def home(request):
-    staffs = Staff.objects.all()
-    return render (request, "home_page.html",{"staffs":staffs})
+    staff = Staff.objects.all()
+    return render (request, "home_page.html",{"staffs":staff})
 
 def cash_page(request):
     
